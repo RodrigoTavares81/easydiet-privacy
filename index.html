@@ -29,22 +29,27 @@
 <body>
 
 <h1>Política de Privacidade</h1>
-<p class="updated">Última atualização: 28 de maio de 2026</p>
+<p class="updated">Última atualização: 5 de novembro de 2026</p>
 
 <p>
   Esta Política de Privacidade descreve como o <strong>EasyDiet</strong>
   ("nós", "nosso" ou "aplicativo") coleta, usa e protege as informações dos
-  usuários. Ao usar o aplicativo, você concorda com as práticas descritas
-  abaixo.
+  usuários, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei
+  nº 13.709/2018). O controlador dos dados é o desenvolvedor do EasyDiet,
+  Rodrigo Tavares, que pode ser contatado pelo e-mail indicado na seção 10.
 </p>
 
 <h2>1. Dados coletados</h2>
 <p>O EasyDiet pode coletar as seguintes categorias de dados:</p>
 <ul>
   <li>
-    <strong>Dados de perfil:</strong> nome, sexo biológico, data de nascimento,
-    altura, peso, nível de atividade física e objetivo (fornecidos voluntariamente
-    pelo usuário para calcular o gasto calórico diário).
+    <strong>Dados de conta:</strong> nome, e-mail e identificador de conta,
+    obtidos no login com Google e gerenciados pelo Firebase Authentication.
+  </li>
+  <li>
+    <strong>Dados de saúde e perfil:</strong> sexo biológico, data de nascimento,
+    altura, peso, histórico de peso, nível de atividade física e objetivo,
+    fornecidos por você para calcular o gasto calórico diário.
   </li>
   <li>
     <strong>Dados alimentares e de atividade:</strong> refeições registradas,
@@ -52,18 +57,26 @@
     estimativa de calorias queimadas.
   </li>
   <li>
-    <strong>Dados de peso:</strong> histórico de registros de peso inseridos
-    pelo usuário.
+    <strong>Dados do Health Connect (opcional):</strong> se você autorizar, o app
+    lê do Health Connect seus <em>treinos</em>, as <em>calorias ativas queimadas</em>
+    e as <em>calorias totais queimadas</em>, apenas para importar suas atividades
+    para o diário. O app não grava nada no Health Connect.
   </li>
   <li>
-    <strong>Dados de uso da IA:</strong> textos enviados para análise alimentar
-    via inteligência artificial (Claude, da Anthropic). Esses textos são
-    transmitidos à API da Anthropic para processamento e não são armazenados
-    permanentemente por nós.
+    <strong>Textos enviados à IA:</strong> descrições de refeições e atividades e as
+    respostas do questionário de nível de atividade são enviadas ao Claude
+    (Anthropic) para análise. Se você usar o botão "Reportar" em um resultado,
+    o texto e o resultado são guardados para revisarmos a qualidade da IA.
   </li>
   <li>
-    <strong>Dados de autenticação:</strong> e-mail e identificador de conta
-    gerenciados pelo Firebase Authentication (Google).
+    <strong>Dados de compra:</strong> status e histórico da assinatura Premium,
+    processados pelo Google Play e pelo RevenueCat. Não temos acesso aos dados
+    do seu cartão.
+  </li>
+  <li>
+    <strong>Dados de uso e diagnóstico:</strong> interações com o app,
+    identificadores do dispositivo e do app, e relatórios de falha, coletados pelo
+    Firebase Analytics e Firebase Crashlytics para entender o uso e corrigir erros.
   </li>
 </ul>
 
@@ -72,36 +85,60 @@
   <li>Calcular metas calóricas e de macronutrientes personalizadas (TDEE).</li>
   <li>Registrar e exibir o diário alimentar e de atividades.</li>
   <li>Gerar histórico semanal e relatórios de progresso.</li>
-  <li>Processar descrições de refeições via IA para identificar nutrientes.</li>
-  <li>Controlar a cota de análises gratuitas e premium.</li>
+  <li>Estimar nutrientes e calorias de refeições e atividades com IA.</li>
+  <li>Controlar a cota de análises gratuitas e o acesso Premium.</li>
+  <li>Corrigir falhas, prevenir abuso e melhorar o aplicativo.</li>
 </ul>
-<p>Não vendemos, alugamos nem compartilhamos seus dados com terceiros para
-fins de marketing.</p>
+<p>
+  A base legal é a execução do serviço que você solicitou e, para dados de saúde,
+  o seu consentimento, que você pode retirar a qualquer momento excluindo os
+  registros ou a conta.
+</p>
+<p>
+  <strong>Não vendemos seus dados</strong> e não os usamos para publicidade. O app
+  não exibe anúncios. Os dados do Health Connect são usados apenas para mostrar
+  suas atividades no app e nunca são vendidos, usados para publicidade ou
+  compartilhados com terceiros fora dos provedores listados na seção 4.
+</p>
 
 <h2>3. Armazenamento e segurança</h2>
 <p>
   Seus dados são armazenados no <strong>Google Firebase Firestore</strong>,
-  um serviço de banco de dados em nuvem com criptografia em trânsito (TLS)
-  e em repouso. O acesso é protegido por regras de segurança que garantem que
-  cada usuário acesse apenas seus próprios dados.
+  com criptografia em trânsito (TLS) e em repouso. Regras de segurança garantem
+  que cada usuário acesse apenas os próprios dados, e as chamadas à IA passam por
+  servidores próprios (Cloud Functions), protegidos por autenticação e pelo
+  Firebase App Check (Play Integrity), que verifica se a requisição vem do app
+  original. Os servidores podem estar localizados fora do Brasil.
+</p>
+<p>
+  Mantemos seus dados enquanto sua conta existir. Ao excluir a conta, apagamos
+  todos os dados descritos acima em até 30 dias.
 </p>
 
-<h2>4. Serviços de terceiros</h2>
-<p>O aplicativo utiliza os seguintes serviços externos, cada qual com sua
-própria política de privacidade:</p>
+<h2>4. Provedores de serviço</h2>
+<p>Usamos os seguintes provedores, que processam dados em nosso nome e têm suas
+próprias políticas de privacidade:</p>
 <ul>
   <li>
-    <strong>Google Firebase</strong> (Authentication, Firestore) –
+    <strong>Google Firebase</strong> (Authentication, Firestore, Cloud Functions,
+    Analytics, Crashlytics, App Check) –
     <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">
       firebase.google.com/support/privacy</a>
   </li>
   <li>
-    <strong>Anthropic Claude API</strong> (análise alimentar por IA) –
-    <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">
-      anthropic.com/privacy</a>
+    <strong>Anthropic</strong> (Claude, análise por IA) –
+    <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">
+      anthropic.com/legal/privacy</a>.
+    Os textos são enviados pela API comercial, que não usa esses dados para
+    treinar modelos.
   </li>
   <li>
-    <strong>Google Play Billing</strong> (assinatura Premium) –
+    <strong>RevenueCat</strong> (gestão da assinatura) –
+    <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">
+      revenuecat.com/privacy</a>
+  </li>
+  <li>
+    <strong>Google Play</strong> (pagamentos) –
     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
       policies.google.com/privacy</a>
   </li>
@@ -110,44 +147,65 @@ própria política de privacidade:</p>
 <h2>5. Permissões do dispositivo</h2>
 <ul>
   <li>
-    <strong>Microfone</strong> – usado exclusivamente para entrada de voz ao
-    descrever refeições. O áudio é processado localmente pelo Android e nunca
-    enviado a servidores externos.
+    <strong>Microfone</strong> – usado apenas quando você toca no botão de voz para
+    ditar uma refeição ou atividade. A fala é convertida em texto pelo serviço de
+    reconhecimento de voz do Android (que pode processar o áudio nos servidores do
+    Google). O EasyDiet não grava nem armazena o áudio.
   </li>
   <li>
-    <strong>Internet</strong> – necessária para sincronização com o Firebase e
-    análise alimentar via IA.
+    <strong>Health Connect</strong> – leitura de treinos e calorias queimadas,
+    somente se você ativar a importação de treinos.
+  </li>
+  <li>
+    <strong>Internet</strong> – sincronização dos dados e análise por IA.
   </li>
 </ul>
 
-<h2>6. Crianças</h2>
+<h2>6. Idade mínima</h2>
 <p>
-  O EasyDiet não é direcionado a crianças menores de 13 anos. Não coletamos
-  intencionalmente dados de crianças. Se você acredita que uma criança forneceu
-  dados pessoais, entre em contato conosco para exclusão imediata.
+  O EasyDiet é destinado a maiores de 18 anos. Não coletamos intencionalmente dados
+  de menores. Se você acredita que um menor forneceu dados pessoais, entre em
+  contato para exclusão imediata.
 </p>
 
-<h2>7. Seus direitos</h2>
-<p>Você pode, a qualquer momento:</p>
+<h2>7. Aviso de saúde</h2>
+<p>
+  As calorias e nutrientes exibidos são estimativas, inclusive as geradas por IA, e
+  podem conter erros. O EasyDiet não oferece diagnóstico nem tratamento e não
+  substitui a orientação de um médico ou nutricionista.
+</p>
+
+<h2>8. Seus direitos</h2>
+<p>Conforme a LGPD, você pode, a qualquer momento:</p>
 <ul>
   <li>Acessar e corrigir seus dados dentro do próprio aplicativo.</li>
-  <li>Excluir sua conta e todos os dados associados diretamente no app.</li>
-  <li>Solicitar a exportação ou remoção total dos seus dados pelo contato abaixo.</li>
+  <li>
+    <strong>Excluir sua conta e todos os dados</strong> no app, em
+    <em>Configurações → Excluir conta</em>, ou pela página
+    <a href="delete-account.html">Excluir conta</a>.
+  </li>
+  <li>Solicitar uma cópia dos seus dados, informações sobre o tratamento ou a
+    revogação do consentimento pelo e-mail abaixo.</li>
 </ul>
-
-<h2>8. Alterações nesta política</h2>
 <p>
-  Podemos atualizar esta política periodicamente. Notificaremos os usuários
-  por meio do aplicativo quando houver mudanças relevantes. O uso continuado
-  após a atualização constitui aceitação da nova política.
+  Excluir a conta não cancela uma assinatura ativa: cancele-a na Google Play Store,
+  em <em>Pagamentos e assinaturas → Assinaturas</em>.
 </p>
 
-<h2>9. Contato</h2>
+<h2>9. Alterações nesta política</h2>
+<p>
+  Podemos atualizar esta política periodicamente. Avisaremos no aplicativo quando
+  houver mudanças relevantes.
+</p>
+
+<h2>10. Contato</h2>
 <p>
   Em caso de dúvidas ou solicitações relacionadas à privacidade, entre em
   contato pelo e-mail:
   <a href="mailto:rodrigotavares81@gmail.com">rodrigotavares81@gmail.com</a>
 </p>
+
+<p><a href="terms.html">Termos de Uso</a></p>
 
 </body>
 </html>
